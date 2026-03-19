@@ -1,0 +1,159 @@
+:root {
+    --bg: #0b0f1a; --card: #161d2f; --primary: #00d2ff;
+    --success: #00c853; --danger: #ff1744; --warning: #f59e0b; --text: #e2e8f0;
+}
+
+body { font-family: sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 10px; }
+.container { max-width: 500px; margin: 0 auto; }
+
+.card { background: var(--card); padding: 15px; border-radius: 15px; margin-bottom: 15px; border: 1px solid #2d3748; }
+.dashboard { display: flex; justify-content: space-around; font-weight: bold; }
+.dashboard b { color: var(--primary); }
+
+input, select { 
+    width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 10px; 
+    border: 1px solid #2d3748; background: #1f2937; color: white; box-sizing: border-box; 
+    outline: none; font-size: 16px;
+}
+input[type="datetime-local"] { color-scheme: dark; }
+
+.add-btn { width: 100%; padding: 15px; background: var(--primary); border: none; border-radius: 10px; font-weight: bold; cursor: pointer; }
+
+.owner-card { 
+    background: var(--card); padding: 15px; border-radius: 12px; margin-bottom: 10px; 
+    display: flex; justify-content: space-between; border-left: 4px solid var(--primary);
+}
+
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; }
+.modal-content { padding: 15px; height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
+.modal-header { display: flex; justify-content: space-between; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+.close-x { background: var(--danger); border: none; color: white; width: 35px; height: 35px; border-radius: 10px; }
+
+.scroll-area { flex: 1; overflow-y: auto; }
+.cow-box { background: #1f2937; padding: 15px; border-radius: 12px; margin-bottom: 15px; }
+.cow-gallery { display: flex; gap: 8px; overflow-x: auto; margin: 10px 0; }
+.cow-img { width: 80px; height: 80px; border-radius: 8px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--primary); }
+
+.time-info { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+.actions { display: flex; gap: 8px; margin-top: 10px; }
+.btn-sm { flex: 1; padding: 10px; border-radius: 8px; border: none; color: white; font-weight: bold; font-size: 12px; cursor: pointer; }
+.btn-pay { background: var(--success); }
+.btn-burn { background: var(--warning); }
+.btn-del { background: var(--danger); }
+
+.pay-card { background: var(--card); width: 90%; max-width: 400px; margin: 20% auto; padding: 20px; border-radius: 20px; border: 1px solid var(--primary); box-sizing: border-box; }
+.input-row-compact { display: flex; gap: 10px; }
+.save-pay-btn { width: 100%; padding: 14px; background: var(--success); border: none; border-radius: 10px; color: white; font-weight: bold; margin-top: 10px; }
+.back-btn { width: 100%; padding: 10px; background: #4b5563; border: none; border-radius: 10px; color: white; margin-top: 10px; }
+.pay-history-container { max-height: 150px; overflow-y: auto; margin-top: 15px; border-top: 1px solid #333; padding-top: 5px; }
+.pay-item { display: flex; justify-content: space-between; font-size: 12px; padding: 5px 0; border-bottom: 1px solid #222; }
+
+.archive-title { color: var(--danger); border-bottom: 1px solid #444; margin-top: 20px; }
+/* Суръати кушодашавии сурат */
+.image-viewer {
+    display: none;
+    position: fixed;
+    z-index: 5000;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    align-items: center;
+    justify-content: center;
+}
+
+#fullImage {
+    max-width: 95%;
+    max-height: 85%;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,210,255,0.3);
+}
+
+.close-viewer {
+    position: absolute;
+    top: 20px; right: 20px;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+/* Ин барои он ки рӯйхати пешниҳодҳо тоза барояд */
+datalist {
+    background-color: #161d2f;
+    color: white;
+    font-family: sans-serif;
+}
+
+/* Тоза кардани тирезаи кабуд ё хокистарранги паси input дар баъзе телефонҳо */
+input::-webkit-calendar-picker-indicator {
+    display: none !important; /* Тирезаи майдаи тирчаро гум мекунад */
+}
+body {
+    overscroll-behavior-y: contain; /* Инро нест кун ё ба 'auto' иваз кун */
+}
+/* Контейнери асосии навсозӣ */
+.refresh-container {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    position: fixed; /* Ба ҷои absolute барои беҳтар кор кардан */
+    top: 10px;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none; /* Халал нарасондан ба кликҳо */
+}
+
+/* Спиннери майда ва "чётка" */
+.spinner {
+    width: 24px; /* Хурдтар ва зеботар */
+    height: 24px;
+    border: 2px solid rgba(255, 255, 255, 0.1); /* Ранги хира барои замина */
+    border-radius: 50%;
+    border-top-color: #00d2ff; /* Ранги кабуди асосӣ */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); /* Соя барои беҳтар намудор шудан */
+    background: #1a202c; /* Заминаи торик */
+    padding: 4px; /* Фосилаи дарунӣ */
+    animation: spin 0.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; /* Аниматсияи мулоим */
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+/* Ин барои он ки рӯйхати пешниҳодҳо тоза барояд */
+datalist {
+    background-color: #161d2f;
+    color: white;
+    font-family: sans-serif;
+}
+
+/* Тоза кардани тирезаи кабуд ё хокистарранги паси input дар баъзе телефонҳо */
+input::-webkit-calendar-picker-indicator {
+    display: none !important; /* Тирезаи майдаи тирчаро гум мекунад */
+}
+.suggestions-container {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #1f2937; /* Ранги торики барнома */
+    border: 1px solid #374151;
+    border-radius: 8px;
+    z-index: 1000;
+    display: none; /* Дар аввал пинҳон аст */
+    max-height: 150px;
+    overflow-y: auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.suggestion-item {
+    padding: 10px;
+    color: white;
+    border-bottom: 1px solid #2d3748;
+    font-size: 14px;
+}
+
+.suggestion-item:last-child { border-bottom: none; }
+
+.suggestion-item:active {
+    background: #00d2ff; /* Ранги кабуд ҳангоми пахш кардан */
+}

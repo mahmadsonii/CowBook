@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Дафтари Говҳо v12</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="refresh-icon" class="refresh-container">
+    <div class="spinner"></div>
+</div>
+
+
+<div class="container">
+    <div class="header">
+        <h2 class="title">Дафтари Говҳо 🐄</h2>
+    </div>
+    
+    <div class="dashboard card">
+        <div class="stat-item">👥 Одамон: <b id="totalOwners">0</b></div>
+        <div class="stat-item">🐄 Говҳо: <b id="totalCows">0</b></div>
+    </div>
+
+    <div class="card main-form">
+        <input type="text" id="ownerName" list="ownersData" placeholder="Номи одам" autocomplete="off" oninput="updateDatalist()" style="background: #1f2937; color: white; border: 1px solid #2d3748;">
+<datalist id="ownersData"></datalist>
+
+
+        <input type="tel" id="ownerPhone" placeholder="📞 Телефон">
+        <input type="text" id="cowInfo" placeholder="🐄 Ранг ва намуди гов">
+        <label style="font-size: 12px; opacity: 0.7;">📅 Вақти овардан:</label>
+        <input type="datetime-local" id="regTimeManual">
+        
+        <button class="add-btn" onclick="addCow()">+ Илова кардан</button>
+    </div>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="🔎 Ҷустуҷӯ..." oninput="renderMain()">
+    </div>
+
+    <div id="mainList"></div>
+</div>
+
+<div id="ownerModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="owner-info">
+                <h2 id="modalTitle"></h2>
+                <div id="modalPhones"></div>
+                <button class="btn-sm" style="background:#334155; margin-top:5px;" onclick="addNewPhone()">+ Номери нав</button>
+            </div>
+            <button class="close-x" onclick="closeModal()">✕</button>
+        </div>
+        
+        <div class="scroll-area">
+            <div id="activeCows"></div>
+            <div class="archive-section">
+                <h4 class="archive-title">📦 Бурдашудаҳо (Архив)</h4>
+                <div id="archivedCows"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="payModal" class="modal" style="z-index: 3000;">
+    <div class="pay-card">
+        <h3 id="payCowTitle"></h3>
+        <label style="font-size: 12px;">📅 Вақти пардохт:</label>
+        <input type="datetime-local" id="payDateManual">
+        <div class="input-row-compact">
+            <select id="payMonth">
+                <option value="Январ">Январ</option><option value="Феврал">Феврал</option>
+                <option value="Март">Март</option><option value="Апрел">Апрел</option>
+                <option value="Май">Май</option><option value="Июн">Июн</option>
+                <option value="Июл">Июл</option><option value="Август">Август</option>
+                <option value="Сентябр">Сентябр</option><option value="Октябр">Октябр</option>
+                <option value="Ноябр">Ноябр</option><option value="Декабр">Декабр</option>
+            </select>
+            <input type="number" id="payAmount" value="150">
+        </div>
+        <button class="save-pay-btn" onclick="submitPayment()">✅ Сабти пардохт</button>
+        <button class="back-btn" onclick="closePayModal()">Назад</button>
+        
+        <div id="paymentHistoryList" class="pay-history-container"></div>
+    </div>
+</div>
+
+<div id="archiveModal" class="modal" style="z-index: 3500;">
+    <div class="pay-card">
+        <h3>📦 Бурдани гов</h3>
+        <label style="font-size: 12px;">📅 Вақти бурдан:</label>
+        <input type="datetime-local" id="archiveDateManual">
+        <button class="save-pay-btn" style="background: var(--warning);" onclick="confirmMoveToArchive()">✅ Тасдиқи Бурд</button>
+        <button class="back-btn" onclick="closeArchiveModal()">Назад</button>
+    </div>
+</div>
+
+<input type="file" id="extraPhotoInput" accept="image/*" hidden onchange="handleExtraPhoto(this)">
+
+<script src="script.js"></script>
+<div id="imageModal" class="image-viewer" onclick="closeImageViewer()">
+    <span class="close-viewer">✕</span>
+    <img id="fullImage" src="">
+</div>
+
+</body>
+</html>
